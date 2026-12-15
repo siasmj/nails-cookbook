@@ -1,0 +1,47 @@
+{{ content_for("title", "Recipes") }}
+
+<h2>Recipes</h2>
+
+<form class="recipe-search" action="{{ recipes_path() }}" method="get" data-live-search data-turbo-frame="recipe_results">
+  <input type="search" id="query" name="q" value="{{ query }}" aria-label="Search recipes">
+  <input type="submit" value="Search">
+</form>
+
+<turbo-frame id="recipe_results" class="recipe-results" target="_top" role="region" aria-label="Recipe results" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Category</th>
+        <th>Last Updated</th>
+        <th colspan="2">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for recipe in recipes %}
+        <tr id="{{ dom_id(recipe) }}">
+          <td>{{ link_to(recipe.title, recipe_path(recipe)) }}</td>
+          <td>{{ category_names[recipe.category_id] | default("Uncategorized") }}</td>
+          <td>{{ recipe.updated_at }}</td>
+          <td>{{ link_to("Edit", edit_recipe_path(recipe)) }}</td>
+          <td>
+            <button type="button" data-delete-recipe="{{ recipe_path(recipe) }}"
+                    data-recipe-title="{{ recipe.title }}" aria-haspopup="dialog">Delete</button>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</turbo-frame>
+
+<dialog id="delete-recipe-dialog" class="delete-dialog"
+        aria-labelledby="delete-recipe-heading" aria-describedby="delete-recipe-message">
+  <h3 id="delete-recipe-heading">Delete recipe?</h3>
+  <p id="delete-recipe-message">Delete <strong data-recipe-name></strong> permanently?</p>
+  {{ form_with(url=recipes_path(), method="delete") }}
+    <button type="submit" formmethod="dialog" autofocus>Cancel</button>
+    <button type="submit" class="delete-confirm">Delete recipe</button>
+  {{ end_form() }}
+</dialog>
+
+{{ link_to("New Recipe", new_recipe_path(), class="button") }}

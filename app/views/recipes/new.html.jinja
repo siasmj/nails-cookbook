@@ -1,0 +1,11 @@
+{{ content_for("title", "New Recipe") }}
+
+<h2>New Recipe</h2>
+
+{% include "recipes/_form.html.jinja" %}
+
+<br>
+
+<div>
+  {{ link_to("Back to recipes", recipes_path()) }}
+</div>

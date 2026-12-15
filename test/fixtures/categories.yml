@@ -1,0 +1,8 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Load one in a test with `fixture::<Category>("one")`.
+
+one:
+  name: Breakfast
+
+two:
+  name: Entrees

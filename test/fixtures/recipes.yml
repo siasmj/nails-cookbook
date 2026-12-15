@@ -1,0 +1,12 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+# Load one in a test with `fixture::<Recipe>("one")`.
+
+one:
+  title: Test Recipe One
+  ingredients: Test Ingredients One
+  instructions: Test Instructions One
+
+two:
+  title: Test Recipe Two
+  ingredients: Test Ingredients Two
+  instructions: Test Instructions Two

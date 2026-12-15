@@ -1,0 +1,18 @@
+# SQLite. The database files live in storage/.
+#
+# DATABASE_URL overrides this file, e.g. postgres://user:pass@host/db or
+# sqlite3:storage/other.sqlite3.
+default: &default
+  adapter: sqlite3
+
+development:
+  <<: *default
+  database: storage/development.sqlite3
+
+test:
+  <<: *default
+  database: storage/test.sqlite3
+
+production:
+  <<: *default
+  database: storage/production.sqlite3

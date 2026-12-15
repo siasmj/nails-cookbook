@@ -1,0 +1,29 @@
+[package]
+name = "cookbook"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+
+[dependencies]
+nails = { package = "nails-framework", git = "https://github.com/wesleygrimes/nails", rev = "2d9f3fe11f919a25429849b39232652e97b54c31" }
+nails-cable = { package = "nails-framework-cable", git = "https://github.com/wesleygrimes/nails", rev = "2d9f3fe11f919a25429849b39232652e97b54c31" }
+nails-queue = { package = "nails-framework-queue", git = "https://github.com/wesleygrimes/nails", rev = "2d9f3fe11f919a25429849b39232652e97b54c31" }
+regex-syntax = { version = "0.8", features = ["unicode-case"] }
+serde = { version = "1", features = ["derive"] }
+
+# `nails test` runs the suite in test/, like Rails' test directory.
+[[test]]
+name = "test"
+path = "test/main.rs"
+
+# System tests drive headless Chrome; the feature stays out of the app binary.
+[dev-dependencies]
+nails = { package = "nails-framework", git = "https://github.com/wesleygrimes/nails", rev = "2d9f3fe11f919a25429849b39232652e97b54c31", features = ["system-tests"] }
+
+# `nails test:system` runs test/system, one test at a time.
+[[test]]
+name = "system"
+path = "test/system/main.rs"
+
+# Keeps this app out of any enclosing Cargo workspace.
+[workspace]

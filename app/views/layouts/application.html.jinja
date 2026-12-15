@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>{{ content_for("title") or "Cookbook" }}</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Cookbook">
+    <meta name="mobile-web-app-capable" content="yes">
+    {{ csrf_meta_tags() }}
+    {{ action_cable_meta_tag() }}
+    {{ content_for("head") or "" }}
+    <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+    <link rel="stylesheet" href="/assets/application.css" data-turbo-track="reload">
+    <script type="importmap" data-turbo-track="reload">
+      {
+        "imports": {
+          "@hotwired/turbo": "https://cdn.jsdelivr.net/npm/@hotwired/turbo@8.0.12/+esm",
+          "@rails/actioncable": "https://cdn.jsdelivr.net/npm/@rails/actioncable@8.0.100/+esm"
+        }
+      }
+    </script>
+    <script type="module" src="/assets/application.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        {{ link_to("Home", root_path()) }}
+        {{ link_to("About", about_path()) }}
+        {{ link_to("Recipes", recipes_path()) }}
+      </nav>
+      <h1>Cookbook</h1>
+    </header>
+    <main>
+      {% for type in ["notice", "alert", "error", "info"] %}
+        {% set message = flash[type] %}
+        {% if message %}
+          <div class="flash {{ type }}" role="{{ 'alert' if type in ['alert', 'error'] else 'status' }}" data-turbo-temporary>
+            <p>{{ message }}</p>
+          </div>
+        {% endif %}
+      {% endfor %}
+      {{ yield }}
+    </main>
+    <footer>
+      <p>Copyright &copy; 2026 Cookbook</p>
+    </footer>
+  </body>
+</html>
