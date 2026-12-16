@@ -1,0 +1,10 @@
+**
+!Cargo.toml
+!Cargo.lock
+!src/
+!app/
+!config/
+!db/
+!public/
+config/master.key
+config/credentials/*.key

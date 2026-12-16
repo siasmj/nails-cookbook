@@ -1,0 +1,31 @@
+name: nails-cookbook
+
+services:
+  cookbook:
+    build: .
+    restart: unless-stopped
+    environment:
+      NAILS_ENV: production
+      APP_HOST: ${APP_HOST:?Set APP_HOST in .env}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?Set SECRET_KEY_BASE in .env}
+    volumes:
+      - cookbook-data:/app/storage
+    healthcheck:
+      test: [CMD, curl, --fail, --silent, --show-error, http://127.0.0.1:3000/up]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: [tunnel, --no-autoupdate, run]
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?Set TUNNEL_TOKEN in .env}
+    depends_on:
+      cookbook:
+        condition: service_healthy
+
+volumes:
+  cookbook-data:
